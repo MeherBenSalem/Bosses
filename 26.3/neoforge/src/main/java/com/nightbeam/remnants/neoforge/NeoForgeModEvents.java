@@ -10,6 +10,7 @@ import com.nightbeam.remnants.event.EntitySpawnEvents;
 import com.nightbeam.remnants.event.EntityTickEvents;
 import com.nightbeam.remnants.event.PlayerInteractionEvents;
 import com.nightbeam.remnants.event.SovereignRelics;
+import com.nightbeam.remnants.realm.RealmProtection;
 import com.nightbeam.remnants.event.WardenRelics;
 import com.nightbeam.remnants.event.WatcherRelics;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -33,7 +34,10 @@ public final class NeoForgeModEvents {
 
 	@SubscribeEvent
 	public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player) SovereignRelics.onLogin(player);
+		if (event.getEntity() instanceof ServerPlayer player) {
+			SovereignRelics.onLogin(player);
+			RealmProtection.sync(player);
+		}
 	}
 
 	@SubscribeEvent

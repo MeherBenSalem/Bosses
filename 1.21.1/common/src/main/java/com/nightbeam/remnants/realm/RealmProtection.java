@@ -2,8 +2,11 @@ package com.nightbeam.remnants.realm;
 
 import com.nightbeam.remnants.Constants;
 import com.nightbeam.remnants.config.RealmConfig;
+import com.nightbeam.remnants.network.ClientboundRealmFxPacket;
+import com.nightbeam.remnants.platform.Services;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Player;
@@ -29,8 +32,18 @@ public final class RealmProtection {
 	private RealmProtection() {
 	}
 
+	/**
+	 * Whether build protection applies in this level. A client follows its server's {@code build_protection}
+	 * ({@link BuildProtectionRule}), so a server set to 0 lets players break blocks whatever their own config says.
+	 */
 	public static boolean active(@Nullable Level level) {
-		return EclipsedRealm.isRealm(level) && RealmConfig.buildProtection();
+		if (!EclipsedRealm.isRealm(level)) return false;
+		return BuildProtectionRule.resolve(level.isClientSide, BuildProtectionRule.fromServer(), RealmConfig::buildProtection);
+	}
+
+	/** Sends this server's {@code build_protection} to the player's client (on login and on every Realm arrival). */
+	public static void sync(ServerPlayer player) {
+		Services.NETWORK.sendRealmFx(player, ClientboundRealmFxPacket.rules(RealmConfig.buildProtection()));
 	}
 
 	public static boolean denies(@Nullable Player player, @Nullable Level level) {

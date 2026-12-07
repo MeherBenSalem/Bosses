@@ -153,6 +153,7 @@ public final class RealmTravel {
 		cooldown(player);
 		String subtitle = destination.subtitle() != null ? destination.subtitle()
 				: EclipsedRealm.biomeKey(destination.level(), BlockPos.containing(destination.pos()));
+		RealmProtection.sync(player);
 		Services.NETWORK.sendRealmFx(player, new ClientboundRealmFxPacket(ClientboundRealmFxPacket.ARRIVE, 0, destination.title(), subtitle));
 		destination.level().playSound(null, BlockPos.containing(destination.pos()), ModSounds.WAYGATE_OPEN.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
 	}

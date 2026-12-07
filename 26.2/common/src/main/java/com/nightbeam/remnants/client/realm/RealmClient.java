@@ -4,6 +4,7 @@ import com.nightbeam.remnants.block.realm.GraceEmberBlock;
 import com.nightbeam.remnants.config.RealmConfig;
 import com.nightbeam.remnants.network.ClientboundGraceMenuPacket;
 import com.nightbeam.remnants.network.ClientboundRealmFxPacket;
+import com.nightbeam.remnants.realm.BuildProtectionRule;
 import com.nightbeam.remnants.realm.EclipsedRealm;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
@@ -86,6 +87,7 @@ public final class RealmClient {
 						packet.title().isEmpty() ? Component.empty() : Component.translatable(packet.title()), RealmOverlay.Style.FELLED, 6);
 			}
 			case ClientboundRealmFxPacket.CANCEL -> RealmOverlay.cancelCrossing();
+			case ClientboundRealmFxPacket.RULES -> BuildProtectionRule.receive(packet.ticks() > 0);
 			default -> {
 			}
 		}

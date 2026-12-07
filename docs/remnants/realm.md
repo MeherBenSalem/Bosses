@@ -79,11 +79,13 @@ The Realm does not change. Survival and adventure players there cannot:
 Blocks can still be *used*: graces, Waygates, fog gates, doors, levers and chests work as usual. A
 refused action shows *"The Realm will not change."* on the action bar (at most every two
 seconds). Creative and spectator players are exempt. Config `remnant/realm/realm` →
-`build_protection` (1 = on, the default; 0 = off).
+`build_protection` (1 = on, the default; 0 = off). On a server, the server's value counts: it is sent to each
+player on login and on every Realm arrival, and their game follows it instead of its own config (since 3.1.4).
 
 Code: `realm/RealmProtection`, `mixin/RealmBuildMixin` (`Player.blockActionRestricted`),
 `RealmItemUseMixin` (`ItemStack.useOn`), `RealmBucketMixin` (`BucketItem.use`) and
-`RealmExplosionMixin` (`Explosion.interactsWithBlocks`).
+`RealmExplosionMixin` (`Explosion.interactsWithBlocks`); the server's value reaches clients through `realm/BuildProtectionRule`
+(`ClientboundRealmFxPacket.RULES`).
 
 ### Terrain
 

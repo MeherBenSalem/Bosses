@@ -102,5 +102,17 @@ tasks.register('verifyMixinPolicy', JavaExec) {
 }
 tasks.named('check') { dependsOn 'verifyMixinPolicy' }
 
+// CurseForge report: build_protection 0 on a server must also let players break blocks (BuildProtectionRule).
+tasks.register('verifyRealmRules', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.nightbeam.remnants.RealmRulesRegression'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(java_version) }
+    workingDir = rootProject.projectDir
+    args file('src/main/java').absolutePath, rootProject.file('fabric/src/main/java').absolutePath,
+            rootProject.file('neoforge/src/main/java').absolutePath
+}
+tasks.named('check') { dependsOn 'verifyRealmRules' }
+
 // The regressions are JavaExec mains, not JUnit tests; Gradle 9 otherwise fails the empty test task.
 tasks.named('test', Test) { failOnNoDiscoveredTests = false }

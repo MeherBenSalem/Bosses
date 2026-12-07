@@ -2,6 +2,7 @@ package com.nightbeam.remnants.forge;
 
 import com.nightbeam.remnants.event.GameEvents;
 import com.nightbeam.remnants.event.SovereignRelics;
+import com.nightbeam.remnants.realm.RealmProtection;
 import com.nightbeam.remnants.event.WardenRelics;
 import com.nightbeam.remnants.event.WatcherRelics;
 import com.nightbeam.remnants.realm.RealmTravel;
@@ -33,7 +34,10 @@ public final class ForgeGameEvents {
 	/** A Sigil toll saved with the player outlives its (unsaved) guards: clear it on login and respawn. */
 	@SubscribeEvent
 	public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-		if (event.getEntity() instanceof ServerPlayer player) SovereignRelics.onLogin(player);
+		if (event.getEntity() instanceof ServerPlayer player) {
+			SovereignRelics.onLogin(player);
+			RealmProtection.sync(player);
+		}
 	}
 
 	@SubscribeEvent

@@ -28,9 +28,15 @@ public record ClientboundRealmFxPacket(int kind, int ticks, String title, String
 	public static final int GRACE_RESTED = 3;
 	public static final int REMNANT_FELLED = 4;
 	public static final int CANCEL = 5;
+	/** The server's Realm rules: {@code ticks} carries {@code build_protection} (1 on, 0 off). Older clients ignore it. */
+	public static final int RULES = 6;
 
 	public static ClientboundRealmFxPacket of(int kind) {
 		return new ClientboundRealmFxPacket(kind, 0, "", "");
+	}
+
+	public static ClientboundRealmFxPacket rules(boolean buildProtection) {
+		return new ClientboundRealmFxPacket(RULES, buildProtection ? 1 : 0, "", "");
 	}
 
 	public static void encode(ClientboundRealmFxPacket packet, FriendlyByteBuf buf) {

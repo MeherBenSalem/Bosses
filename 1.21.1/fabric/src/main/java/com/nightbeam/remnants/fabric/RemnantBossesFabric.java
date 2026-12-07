@@ -37,6 +37,7 @@ import com.nightbeam.remnants.event.EntitySpawnEvents;
 import com.nightbeam.remnants.event.EntityTickEvents;
 import com.nightbeam.remnants.event.PlayerInteractionEvents;
 import com.nightbeam.remnants.event.SovereignRelics;
+import com.nightbeam.remnants.realm.RealmProtection;
 import com.nightbeam.remnants.event.WardenRelics;
 import com.nightbeam.remnants.fabric.platform.FabricNetwork;
 import com.nightbeam.remnants.fabric.registry.FabricModRegistry;
@@ -160,7 +161,10 @@ public class RemnantBossesFabric implements ModInitializer {
 			WardenRelics.serverTick(server);
 			WatcherRelics.serverTick(server);
 		});
-		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> SovereignRelics.onLogin(handler.player));
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			SovereignRelics.onLogin(handler.player);
+			RealmProtection.sync(handler.player);
+		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
 			BossHunts.logout(handler.player);
 			SovereignRelics.onLogout(handler.player);
