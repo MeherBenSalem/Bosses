@@ -5,6 +5,7 @@ import com.nightbeam.remnants.block.realm.GraceEmberBlockEntity;
 import com.nightbeam.remnants.init.ModBlockEntities;
 import com.nightbeam.remnants.init.ModBlocks;
 import com.nightbeam.remnants.init.ModParticles;
+import com.nightbeam.remnants.init.ModStructureProcessors;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.particles.SimpleParticleType;
 import com.nightbeam.remnants.init.ModEntities;
@@ -37,6 +38,8 @@ public final class FabricModRegistry {
 		for (RegistryHolder<SimpleParticleType> particle : ModParticles.ALL) {
 			particle.bind(Registry.register(BuiltInRegistries.PARTICLE_TYPE, particle.id(), ModParticles.create()));
 		}
+		ModStructureProcessors.CATACOMBS_SURFACE_STAIR.bind(Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR,
+				ModStructureProcessors.CATACOMBS_SURFACE_STAIR.id(), ModStructureProcessors.createCatacombsSurfaceStair()));
 
 		for (RegistryHolder<Item> item : ModItems.ALL) registerItem(item);
 		for (RegistryHolder<Item> item : ModItems.REALM_ITEMS) registerItem(item);

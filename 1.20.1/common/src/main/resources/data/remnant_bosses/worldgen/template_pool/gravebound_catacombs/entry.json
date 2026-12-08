@@ -6,7 +6,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "remnant_bosses:gravebound_catacombs/entry_stair",
-        "processors": "remnant_bosses:gravebound_catacombs_weathering",
+        "processors": "remnant_bosses:gravebound_catacombs_entry",
         "projection": "rigid"
       }
     }

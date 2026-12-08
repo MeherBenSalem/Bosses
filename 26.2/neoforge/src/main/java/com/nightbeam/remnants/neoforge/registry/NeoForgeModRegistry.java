@@ -34,6 +34,8 @@ import com.nightbeam.remnants.block.realm.GraceEmberBlockEntity;
 import com.nightbeam.remnants.init.ModBlockEntities;
 import com.nightbeam.remnants.init.ModBlocks;
 import com.nightbeam.remnants.init.ModParticles;
+import com.nightbeam.remnants.init.ModStructureProcessors;
+import com.nightbeam.remnants.worldgen.CatacombsStairProcessor;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -51,6 +53,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -63,6 +66,7 @@ public final class NeoForgeModRegistry {
 	public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, Constants.MOD_ID);
 	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Constants.MOD_ID);
 	public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(BuiltInRegistries.PARTICLE_TYPE, Constants.MOD_ID);
+	public static final DeferredRegister<StructureProcessorType<?>> STRUCTURE_PROCESSORS = DeferredRegister.create(BuiltInRegistries.STRUCTURE_PROCESSOR, Constants.MOD_ID);
 	public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);
 
 	private NeoForgeModRegistry() {
@@ -76,6 +80,7 @@ public final class NeoForgeModRegistry {
 		BLOCK_ENTITIES.register(modBus);
 		PARTICLES.register(modBus);
 		TABS.register(modBus);
+		STRUCTURE_PROCESSORS.register(modBus);
 
 		bindBlock(ModBlocks.ANCIENT_ALTAR);
 		bindBlock(ModBlocks.ANCIENT_PEDESTAL);
@@ -97,6 +102,12 @@ public final class NeoForgeModRegistry {
 				return type;
 			});
 		}
+
+		STRUCTURE_PROCESSORS.register(ModStructureProcessors.CATACOMBS_SURFACE_STAIR.path(), () -> {
+			StructureProcessorType<CatacombsStairProcessor> type = ModStructureProcessors.createCatacombsSurfaceStair();
+			ModStructureProcessors.CATACOMBS_SURFACE_STAIR.bind(type);
+			return type;
+		});
 
 		for (RegistryHolder<Item> item : ModItems.ALL) bindItem(item);
 		for (RegistryHolder<Item> item : ModItems.REALM_ITEMS) bindItem(item);

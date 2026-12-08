@@ -39,6 +39,7 @@ import com.nightbeam.remnants.fabric.network.FabricNetwork;
 import com.nightbeam.remnants.init.ModBlockEntities;
 import com.nightbeam.remnants.init.ModBlocks;
 import com.nightbeam.remnants.init.ModParticles;
+import com.nightbeam.remnants.init.ModStructureProcessors;
 import com.nightbeam.remnants.realm.RealmTravel;
 import net.minecraft.core.particles.SimpleParticleType;
 import com.nightbeam.remnants.block.realm.EclipseWaygateBlockEntity;
@@ -102,6 +103,8 @@ public class RemnantBossesFabric implements ModInitializer {
 		for (RegistryHolder<SimpleParticleType> particle : ModParticles.ALL) {
 			particle.bind(Registry.register(BuiltInRegistries.PARTICLE_TYPE, particle.id(), ModParticles.create()));
 		}
+		ModStructureProcessors.CATACOMBS_SURFACE_STAIR.bind(Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR,
+				ModStructureProcessors.CATACOMBS_SURFACE_STAIR.id(), ModStructureProcessors.createCatacombsSurfaceStair()));
 
 		registerItem(ModItems.OSSUKAGE_SWORD, ModItems.createOssukageSword());
 		registerItem(ModItems.BOSS_JOURNAL, ModItems.createBossJournal());

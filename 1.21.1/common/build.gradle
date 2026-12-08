@@ -127,3 +127,15 @@ tasks.register('verifyRealmRules', JavaExec) {
             rootProject.file('neoforge/src/main/java').absolutePath
 }
 tasks.named('check') { dependsOn 'verifyRealmRules' }
+
+// The Gravebound Catacombs' surface stair, walked over the shipped entry template (plain Java, no game needed).
+tasks.register('verifyCatacombsStair', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.nightbeam.remnants.CatacombsStairRegression'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(java_version) }
+    workingDir = rootProject.projectDir
+    args file('src/main/java').absolutePath, file('src/main/resources').absolutePath,
+            rootProject.file('fabric/src/main/java').absolutePath, rootProject.file('neoforge/src/main/java').absolutePath
+}
+tasks.named('check') { dependsOn 'verifyCatacombsStair' }

@@ -39,6 +39,8 @@ import com.nightbeam.remnants.block.realm.GraceEmberBlockEntity;
 import com.nightbeam.remnants.init.ModBlockEntities;
 import com.nightbeam.remnants.init.ModBlocks;
 import com.nightbeam.remnants.init.ModParticles;
+import com.nightbeam.remnants.init.ModStructureProcessors;
+import com.nightbeam.remnants.worldgen.CatacombsStairProcessor;
 import com.nightbeam.remnants.realm.RealmTravel;
 import com.nightbeam.remnants.init.ModEntities;
 import com.nightbeam.remnants.init.ModItems;
@@ -57,6 +59,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.common.MinecraftForge;
@@ -83,6 +86,7 @@ public class RemnantBossesForge {
 	public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Constants.MOD_ID);
 	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Constants.MOD_ID);
 	public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, Constants.MOD_ID);
+	public static final DeferredRegister<StructureProcessorType<?>> STRUCTURE_PROCESSORS = DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, Constants.MOD_ID);
 	public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);
 
 	public RemnantBossesForge() {
@@ -98,6 +102,7 @@ public class RemnantBossesForge {
 		BLOCK_ENTITIES.register(modBus);
 		PARTICLES.register(modBus);
 		TABS.register(modBus);
+		STRUCTURE_PROCESSORS.register(modBus);
 
 		bindRegistries();
 
@@ -114,6 +119,11 @@ public class RemnantBossesForge {
 	}
 
 	private void bindRegistries() {
+		STRUCTURE_PROCESSORS.register(ModStructureProcessors.CATACOMBS_SURFACE_STAIR.path(), () -> {
+			StructureProcessorType<CatacombsStairProcessor> type = ModStructureProcessors.createCatacombsSurfaceStair();
+			ModStructureProcessors.CATACOMBS_SURFACE_STAIR.bind(type);
+			return type;
+		});
 		bindBlock(ModBlocks.ANCIENT_ALTAR, ModBlocks::createAltar);
 		bindBlock(ModBlocks.ANCIENT_PEDESTAL, ModBlocks::createPedestal);
 		for (ModBlocks.Entry entry : ModBlocks.REALM_BLOCKS) bindBlock(entry.holder(), entry.factory());

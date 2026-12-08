@@ -48,6 +48,10 @@ NAME = "gravebound_catacombs"
 STRUCTURE = f"{NS}:{NAME}"
 WEATHERING = f"{NS}:{NAME}_weathering"
 OFFERING_PROC = f"{NS}:{NAME}_offerings"
+# The entry piece also runs the mod's surface stair processor (CatacombsStairProcessor, 3.1.5), which builds a
+# spiral stair from the mausoleum up to the ground so players can get in with build protection on.
+ENTRY_PROC = f"{NS}:{NAME}_entry"
+STAIR_PROCESSOR = f"{NS}:catacombs_surface_stair"
 LOOT_CELLS = f"{NS}:chests/{NAME}_cells"
 LOOT_VAULT = f"{NS}:chests/{NAME}_vault"
 SET_SALT = 330471913
@@ -1697,7 +1701,7 @@ def worldgen_json(version):
             "elements": [{"weight": 1, "element": {
                 "element_type": "minecraft:single_pool_element",
                 "location": loc_id(p),
-                "processors": OFFERING_PROC if p == "offerings" else WEATHERING,
+                "processors": OFFERING_PROC if p == "offerings" else ENTRY_PROC if p == "entry_stair" else WEATHERING,
                 "projection": "rigid"}} for p in pieces],
         }
 
@@ -1733,7 +1737,8 @@ def worldgen_json(version):
                                                        "waterlogged": "false", "west": "false"}),
     ]}]}
     biome_tag = {"replace": False, "values": BIOMES}
-    return structure, structure_set, pool_json, weathering, offerings, biome_tag
+    entry = {"processors": weathering["processors"] + [{"processor_type": STAIR_PROCESSOR}]}
+    return structure, structure_set, pool_json, weathering, entry, offerings, biome_tag
 
 
 def loot_tables():
@@ -1823,12 +1828,13 @@ def emit(P):
             summary.setdefault(name, {"size": tpl.size, "blocks": 0, "solid": 0, "entities": len(tpl.entities)})
             summary[name]["blocks"] = len(tpl.blocks)
             summary[name]["solid"] = sum(1 for s, _ in tpl.blocks.values() if s not in (AIR, WEB_SPOT))
-        structure, structure_set, pools, weathering, offerings, biome_tag = worldgen_json(version)
+        structure, structure_set, pools, weathering, entry, offerings, biome_tag = worldgen_json(version)
         write_json(root / "worldgen" / "structure" / f"{NAME}.json", structure)
         write_json(root / "worldgen" / "structure_set" / f"{NAME}.json", structure_set)
         for pool, obj in pools.items():
             write_json(root / "worldgen" / "template_pool" / NAME / f"{pool}.json", obj)
         write_json(root / "worldgen" / "processor_list" / f"{NAME}_weathering.json", weathering)
+        write_json(root / "worldgen" / "processor_list" / f"{NAME}_entry.json", entry)
         write_json(root / "worldgen" / "processor_list" / f"{NAME}_offerings.json", offerings)
         write_json(root / "tags" / "worldgen" / "biome" / "has_structure" / f"{NAME}.json", biome_tag)
         for name, obj in loot_tables().items():
