@@ -1,6 +1,5 @@
 package com.nightbeam.remnants.worldgen;
 
-import com.nightbeam.remnants.init.ModStructureProcessors;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,7 +16,6 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import java.util.ArrayList;
@@ -30,7 +28,7 @@ import java.util.Set;
  * piece only, after the weathering processors, and sizes the shaft from the chunk generator's own terrain height so
  * every chunk the piece crosses builds the same stair.
  */
-public final class CatacombsStairProcessor extends StructureProcessor {
+public final class CatacombsStairProcessor implements StructureProcessor {
 	public static final CatacombsStairProcessor INSTANCE = new CatacombsStairProcessor();
 	public static final MapCodec<CatacombsStairProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
@@ -38,8 +36,8 @@ public final class CatacombsStairProcessor extends StructureProcessor {
 	}
 
 	@Override
-	protected StructureProcessorType<?> getType() {
-		return ModStructureProcessors.CATACOMBS_SURFACE_STAIR.get();
+	public MapCodec<CatacombsStairProcessor> codec() {
+		return CODEC;
 	}
 
 	@Override
