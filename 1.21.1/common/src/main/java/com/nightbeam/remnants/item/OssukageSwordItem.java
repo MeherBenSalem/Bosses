@@ -43,7 +43,12 @@ public class OssukageSwordItem extends SwordItem {
 			public Ingredient getRepairIngredient() {
 				return Ingredient.of(new ItemStack(ModItems.GRAVE_IRON.get()));
 			}
-		}, new Item.Properties().fireResistant().attributes(SwordItem.createAttributes(new Tier() {
+		}, new Item.Properties().fireResistant()
+				// A tier with 0 uses still gives the sword a max damage of 0 on 1.21.1, so its first hit broke it.
+				// Unbreakable (tooltip line off: description_10 already says so) makes it take no damage at all.
+				.component(net.minecraft.core.component.DataComponents.UNBREAKABLE,
+						new net.minecraft.world.item.component.Unbreakable(false))
+				.attributes(SwordItem.createAttributes(new Tier() {
 			public int getUses() {
 				return 0;
 			}
